@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Responsivo</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+ 
+      body {
+        font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+          "Lucida Sans", Arial, sans-serif;
+        background-color: #f9f9f9;
+      }
+ 
+      header,
+      main,
+      footer {
+        padding: 10px;
+      }
+ 
+      header {
+        display: flex;
+        justify-content: space-between;
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        align-items: center;
+      }
+ 
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+ 
+      #fechar-menu {
+        display: none;
+      }
+ 
+      .menu-container {
+        display: flex;
+        justify-content: center;
+        flex: 1;
+      }
+ 
+      .menu ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+      }
+ 
+      .menu ul a {
+        color: #fff;
+        text-decoration: none;
+      }
+ 
+      .btn-login {
+        background-color: #fff;
+        color: #222;
+        padding: 7px 14px;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+ 
+      #destaque {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+ 
+      .bloco-destaque {
+        flex-grow: 1;
+        flex-shrink: 1;
+        flex-basis: calc(33.33% - 20px);
+        min-width: 300px;
+        background-color: #fff;
+        box-shadow: 0 0 5px #ccc;
+        padding: 20px;
+        border-radius: 5px;
+      }
+ 
+      .bloco-banner {
+        background-color: #fff;
+        box-shadow: 0 0 5px #ccc;
+        padding: 20px;
+        border-radius: 5px;
+      }
+ 
+      .rodape {
+        display: flex;
+        justify-content: space-between;
+      }
+ 
+      .rodape div {
+        flex-grow: 1;
+        flex-shrink: 1;
+        flex-basis: 33.33%;
+        font-size: 20px;
+        padding: 20px;
+      }
+ 
+      footer {
+        background-color: #ddd;
+        margin-top: 20px;
+      }
+ 
+      footer p {
+        text-align: center;
+      }
+ 
+      .hamburguer {
+        display: none;
+      }
+ 
+      .menu .btn-login {
+        display: none;
+      }
+ 
+      /*Regras para mobile*/
+      @media (max-width: 768px) {
+        #fechar-menu {
+        display: block;
+        color: #fff;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+        .menu ul {
+          flex-direction: column;
+        }
+ 
+        .menu {
+          position: fixed;
+          z-index: 9999;
+          background-color: #333;
+          left: -260px;
+          top: 0px;
+          width: 260px;
+          height: 100%;
+          padding-top: 60px;
+          padding-left: 30px;
+          transition: left .3s ease;
+        }
+ 
+        .menu .btn-login {
+          margin-top: 30px;
+          display: block;
+          width: 200px;
+        }
+ 
+        header .btn-login {
+          display: none;
+        }
+ 
+        .hamburguer {
+          display: block;
+          font-size: 20px;
+          background: none;
+          color: #fff;
+          border: none;
+          cursor: pointer;
+        }
+        .menu-show {
+            left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><i class="fa-solid fa-feather"></i>MeuLogo</div>
+      <div class="menu-container">
+        <nav class="menu" id="menu">
+          <a href="javascript:;" id="fechar-menu">
+            <i class="fa-solid fa-xmark"></i>
+          </a>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Serviços</a></li>
+            <li><a href="#">Portfólio</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+          <a href="#" class="btn-login"
+            ><i class="fa-solid fa-right-from-bracket"></i>Login</a
+          >
+        </nav>
+      </div>
+      <div>
+        <a href="#" class="btn-login"
+          ><i class="fa-solid fa-right-from-bracket"></i>Login</a
+        >
+      </div>
+ 
+      <button class="hamburguer" id="btn-menu">
+        <i class="fa-solid fa-bars"></i></button>
+    </header>
+ 
+    <main>
+      <div id="destaque">
+        <section class="bloco-destaque">
+          <h2>Título bloco 1</h2>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quaerat,
+            obcaecati odit dolore rerum exercitationem impedit atque dolores,
+            totam aliquid eaque illum ratione aut? Repudiandae facere illum
+            harum ut? Harum, omnis.
+          </p>
+        </section>
+        <section class="bloco-destaque">
+          <h2>Título bloco 2</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis
+            consequuntur non tempora voluptatem vel deserunt dolores hic, ex
+            voluptatibus voluptate labore, vitae recusandae necessitatibus
+            nulla? Id veniam explicabo aliquid sunt!
+          </p>
+        </section>
+        <section class="bloco-destaque">
+          <h2>Título bloco 3</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aut,
+            consequuntur architecto! Corporis, quis maxime, ab quidem sapiente
+            iure excepturi animi ipsa aspernatur dolorem odio, architecto at
+            iste placeat consequatur? Delectus.
+          </p>
+        </section>
+      </div>
+      <div class="bloco-banner">
+        <h2>Título do Bloco do Banner</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit?</p>
+      </div>
+    </main>
+    <footer>
+      <div class="rodape">
+        <div>Bloco Rodapé 1</div>
+        <div>Bloco Rodapé 2</div>
+        <div>Bloco Rodapé 3</div>
+      </div>
+      <p>Copyright 2025 - Todos os direitos são reservados</p>
+    </footer>
+ 
+    <script>
+        const btnMenu = document.getElementById('btn-menu');
+        const menu = document.getElementById('menu');
+        const btnFecharMenu = document.getElementById('fechar-menu')
+        const main = document.querySelector("main")
+ 
+        btnMenu.addEventListener("click", () => {
+         menu.classList.add('menu-show');
+        });
+ 
+        btnFecharMenu.addEventListener('click', () => {
+          menu.classList.remove('menu-show')
+        });
+ 
+        main.addEventListener('click', () => {
+          menu.classList.remove('menu-show');
+        })
+    </script>
+  </body>
+</html>
+ 
+ 
